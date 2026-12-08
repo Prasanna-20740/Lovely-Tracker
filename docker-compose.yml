@@ -1,0 +1,22 @@
+
+services:
+  db:
+    image: postgres:16
+    container_name: lovely_tracker_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: lovely_tracker
+      POSTGRES_USER: lovely_user
+      POSTGRES_PASSWORD: lovely_dev_password
+    ports:
+      - "5435:5432"
+    volumes:
+      - lovely_tracker_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lovely_user -d lovely_tracker"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  lovely_tracker_data:
